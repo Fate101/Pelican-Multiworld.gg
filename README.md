@@ -21,6 +21,19 @@ A Pterodactyl / Pelican egg for hosting a [MultiworldGG](https://github.com/Mult
  > Workaround: Currently not possible since I was stupid and didn't notice that it writes the host.yaml EVERY TIME it starts up. This will be fixed soon(tm)
  - Prompt Mode doesn't work and fallsback to Resume Mode.
  > Workaround: If you want to start fresh. Delete the files in ./multidata and put the new .zip in OR .yamls in Players
+
+## FAQ: Why did you go with Multiworld.gg instead of Archipelago?
+
+Ah yes. The question. The drama. The discourse. The inevitable “why not Archipelago???” comment.
+
+Short answer?
+
+> I couldn’t be bothered.
+
+Long answer?
+
+Because implementing a custom world system sounded like actual effort, and I instead chose to channel my energy into producing premium, grass-fed, free-range AI Slop™
+
 ## Requirements
 
 - At least **6 GB** of allocated disk space (the repo + pip packages are hefty)
