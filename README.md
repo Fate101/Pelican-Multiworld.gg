@@ -16,6 +16,11 @@ A Pterodactyl / Pelican egg for hosting a [MultiworldGG](https://github.com/Mult
 - **First-run dependency bootstrap** — installs missing Python packages automatically on first start
 - **Fully configurable** via panel variables — passwords, hint costs, release/collect modes, and more
 
+## Known Bugs
+ - It currently ignores the "Remaining Value" and uses default
+ > Workaround: Currently not possible since I was stupid and didn't notice that it writes the host.yaml EVERY TIME it starts up. This will be fixed soon(tm)
+ - Prompt Mode doesn't work and fallsback to Resume Mode.
+ > Workaround: If you want to start fresh. Delete the files in ./multidata and put the new .zip in OR .yamls in Players
 ## Requirements
 
 - At least **6 GB** of allocated disk space (the repo + pip packages are hefty)
