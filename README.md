@@ -34,6 +34,8 @@ Long answer?
 
 Because implementing a custom world system sounded like actual effort, and I instead chose to channel my energy into producing premium, grass-fed, free-range AI Slop™
 
+> Fate's Note: Turns out it already has custom world support baked in when it calls init... Thought I'd have to call that manually. Show's you what I know....
+
 ## Requirements
 
 - At least **6 GB** of allocated disk space (the repo + pip packages are hefty)
