@@ -9,12 +9,12 @@
 
 ---
 
-A Pterodactyl / Pelican egg for hosting a [MultiworldGG](https://github.com/MultiworldGG/MultiworldGG) multiworld randomizer server. Supports generating worlds from player YAML files or hosting pre-generated `.archipelago` / `.zip` files, with automatic save detection and resume on restart.
+A Pterodactyl / Pelican egg for hosting a [MultiworldGG](https://github.com/MultiworldGG/MultiworldGG) multiworld randomizer server. Supports generating worlds from player YAML files or hosting pre-generated `.archipelago` / `.zip` files, with automatic resume support on restart.
 
 ## Features
 
 - **Two hosting modes** — upload a pre-generated world or drop in player YAMLs and let the server generate it
-- **Save detection** — detects an existing game on startup and resumes automatically
+- **Resume support** — resumes existing sessions when matching save data is present (commonly `.apsave` near `multidata/`)
 - **Fully variable-driven startup** — all server settings are visible and editable in the panel's Startup tab
 - **First-run dependency bootstrap** — installs missing Python packages automatically on first start
 
@@ -64,7 +64,9 @@ Place a pre-generated `.archipelago` or `.zip` file in the `multidata/` folder v
 Place player YAML configuration files in the `Players/` folder. On startup the server runs `Generate.py`, produces a world, moves the result to `multidata/`, archives the YAMLs to `Players/used/`, and starts hosting. On subsequent restarts it resumes automatically.
 
 ### Save Behaviour
-If a `.multisave` file is detected on startup, the server resumes the existing game automatically. To start fresh, remove or move the files in `multidata/` and `saves/`, then drop in new content.
+MultiworldGG typically writes active saves as `*.apsave` next to the loaded world data (usually in `multidata/`), even though a `/saves/` folder exists.
+On restart, the server usually resumes from that `.apsave` automatically when the same world file is used.
+To start fresh, remove or move the relevant `.apsave` and world files in `multidata/` (and any old files in `saves/`, if present), then drop in new content.
 
 ## Folder Structure
 
@@ -74,7 +76,7 @@ If a `.multisave` file is detected on startup, the server resumes the existing g
 │   └── used/         ← YAMLs are moved here after generation
 ├── multidata/        ← Drop pre-generated *.archipelago files here
 ├── output/           ← Generated world files (archived per-run)
-└── saves/            ← Save files (.multisave) live here
+└── saves/            ← Optional legacy save path; active saves are commonly `.apsave` in `multidata/`
 ```
 
 ## Panel Variables
@@ -91,11 +93,19 @@ If a `.multisave` file is detected on startup, the server resumes the existing g
 | `COUNTDOWN_MODE` | `auto` | Countdown behaviour (`auto` / `enabled` / `disabled`) |
 | `AUTO_SHUTDOWN` | `0` | Shut down after N minutes of inactivity (`0` = never) |
 | `COMPATIBILITY` | `2` | Protocol compatibility level (`0` = exact match, `1` = friendly, `2` = casual) |
+| `AUTO_UPDATE_POLICY` | `safe` | Startup update behaviour (`off` / `check-only` / `safe`) |
+| `UPDATE_ON_STARTUP_MAX_INTERVAL_MIN` | `30` | Minimum minutes between startup update checks (`0` = every startup) |
+| `SAVE_UPDATE_POLICY` | `resume` | What to do when a save exists and an update is available (`resume` / `skip-update` / `backup-and-fresh`) |
+| `STARTUP_LOG_LEVEL` | `info` | Log level passed to `MultiServer.py` (`debug` / `info` / `warning` / `error`) |
 | `MWGG_BRANCH` | `main` | MultiworldGG git branch to install from |
 
 ## Updating MultiworldGG
 
 Trigger a **Reinstall** from the server's Settings tab. The install script detects the existing `.git` directory and does a `git fetch` + `reset` instead of a fresh clone.
+If reinstall runs under a different container user, the installer now auto-adds `/mnt/server` to git `safe.directory` to avoid the "detected dubious ownership" fatal.
+
+You can also enable startup update checks with `AUTO_UPDATE_POLICY`.  
+The default (`safe`) skips applying updates when an active `.multisave` is detected; because AP commonly writes `.apsave`, consider `AUTO_UPDATE_POLICY=off` while an active run is in progress.
 
 > Your game data in `Players/`, `multidata/`, `output/`, and `saves/` is **not touched** by reinstall.
 
